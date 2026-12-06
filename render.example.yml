@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: shiprocket-mock
+    runtime: docker
+    plan: "0.5c-512mb"
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SERVER_ADDRESS
+        value: "0.0.0.0"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_TO
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_ENABLED
+        value: "true"
+      - key: SANDBOX_API_EMAIL
+        value: sandbox@shiprocket.local
+      - key: SANDBOX_API_PASSWORD
+        sync: false
+      - key: SANDBOX_BASE_URL
+        sync: false

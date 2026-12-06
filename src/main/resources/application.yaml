@@ -1,0 +1,84 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: shiprocket-mock
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:${DB_URL:jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:shiprocket_sandbox}?sslMode=REQUIRED&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true}}
+    username: ${DB_USER:${DB_USERNAME:}}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Kolkata
+  flyway:
+    enabled: true
+    table: sr_flyway_schema_history
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${MAIL_USERNAME:${MAIL_FROM:}}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+sandbox:
+  base-url: ${SANDBOX_BASE_URL:${RENDER_EXTERNAL_URL:http://localhost:${PORT:8080}}}
+  mail:
+    enabled: ${MAIL_ENABLED:true}
+    from: ${MAIL_FROM:}
+    to: ${MAIL_TO:}
+    subject-prefix: ${MAIL_SUBJECT_PREFIX:[Shiprocket Sandbox]}
+  auth:
+    token-ttl-hours: ${TOKEN_TTL_HOURS:240}
+    default-user-email: ${SANDBOX_API_EMAIL:sandbox@shiprocket.local}
+    default-user-password: ${SANDBOX_API_PASSWORD:}
+    default-company-id: ${SANDBOX_COMPANY_ID:25149}
+    default-company-name: ${SANDBOX_COMPANY_NAME:Woodmistri Sandbox}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+  health:
+    mail:
+      enabled: false

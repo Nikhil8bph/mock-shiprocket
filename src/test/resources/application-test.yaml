@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:shiprocket_test;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    table: sr_flyway_schema_history
+    locations: classpath:db/migration
+
+sandbox:
+  base-url: http://localhost:8080
+  mail:
+    enabled: false
+    from: sandbox-from@example.com
+    to: sandbox-to@example.com
+    subject-prefix: "[Shiprocket Sandbox]"
+  auth:
+    token-ttl-hours: 240
+    default-user-email: sandbox@shiprocket.local
+    default-user-password: ${SANDBOX_API_PASSWORD:test-only-password}
+    default-company-id: 25149
+    default-company-name: Woodmistri Sandbox
