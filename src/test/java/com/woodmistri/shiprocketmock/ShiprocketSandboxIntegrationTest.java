@@ -76,6 +76,27 @@ class ShiprocketSandboxIntegrationTest {
     }
 
     @Test
+    void corsAllowsAllOriginsAndPreflightRequests() throws Exception {
+        mockMvc.perform(options("/v1/external/orders")
+                        .header("Origin", "https://frontend.example.com")
+                        .header("Access-Control-Request-Method", "POST")
+                        .header("Access-Control-Request-Headers", "Authorization, Content-Type"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://frontend.example.com"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"))
+                .andExpect(header().string("Access-Control-Allow-Methods", containsString("POST")));
+
+        String token = loginAndGetToken();
+
+        mockMvc.perform(get("/v1/external/orders")
+                        .header("Origin", "http://localhost:3000")
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"))
+                .andExpect(header().string("Access-Control-Allow-Credentials", "true"));
+    }
+
+    @Test
     void fullEndToEndSandboxLifecycleAcrossAllEndpoints() throws Exception {
         String token = loginAndGetToken();
         String auth = "Bearer " + token;
